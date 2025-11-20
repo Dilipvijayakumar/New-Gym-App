@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFit — Our Trainers</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: #141a2a;
+      --accent: #7b3ff3;
+      --accent2: #e94ef4;
+      --text-light: #e4e6eb;
+      --muted: #8b92a1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 6%;
+      background: rgba(20, 26, 42, 0.6);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--text-light);
+    }
+
+    .get-demo {
+      padding: 10px 20px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .get-demo:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 15px var(--accent2);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 10%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 50px;
+      color: var(--text-light);
+    }
+
+    .trainers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .trainer-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 25px;
+      width: 270px;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+    }
+
+    .trainer-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(123, 63, 243, 0.3);
+      border-color: rgba(123, 63, 243, 0.4);
+    }
+
+    .trainer-card img {
+      width: 100%;
+      border-radius: 15px;
+      height: 250px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .trainer-card h3 {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .trainer-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .socials a {
+      color: var(--text-light);
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: var(--accent2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: #0b0f19;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* POPUP STYLES */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg-card);
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 25px rgba(123,63,243,0.5);
+      display: none;
+      z-index: 999;
+    }
+
+    .popup h2 {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .popup p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .popup .close-btn {
+      padding: 12px 25px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .trainers {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Pulse<span>Fit</span></div>
+    <nav>
+      <ul>
+        <li><a href="plans.html">Plans</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="Features.html">Features</a></li>
+        <li><a href="service.html">Service</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About us</a></li>
+        <li><button class="get-demo">Get Demo</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Meet Our <span style="color:#b180f8;">Certified Trainers</span></h1>
+    <p>Our professionals are here to guide, motivate, and transform you with science-backed training and passion for fitness.</p>
+  </section>
+
+  <section>
+    <h2 class="section-title">Our Expert Team</h2>
+    <div class="trainers">
+
+      <div class="trainer-card" onclick="window.location.href='arjunrao.html'">
+        <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=800&q=80">
+        <h3>Arjun Rao</h3>
+        <p>Strength & Conditioning Coach</p>
+      </div>
+
+      <div class="trainer-card" onclick="window.location.href='nehasharma.html'">
+        <img src="neha.jpg">
+        <h3>Neha Sharma</h3>
+        <p>Certified Yoga & Mobility Instructor</p>
+      </div>
+
+      <div class="trainer-card" onclick="window.location.href='ravipatel.html'">
+        <img src="gymimage.jpg">
+        <h3>Ravi Patel</h3>
+        <p>Nutrition & Weight Management Expert</p>
+      </div>
+
+      <div class="trainer-card" onclick="window.location.href='anjalimehta.html'">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80">
+        <h3>Anjali Mehta</h3>
+        <p>HIIT & Cardio Specialist</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <h2>Thank You for Choosing Us!</h2>
+    <p>Your demo request was successfully received.</p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+
+  <script>
+    // Get Demo button
+    document.querySelector(".get-demo").addEventListener("click", () => {
+      openPopup();
+    });
+
+    function openPopup() {
+      document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+</body>
+</html>

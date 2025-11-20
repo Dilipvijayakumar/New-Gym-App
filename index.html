@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PulseFit — Gym Startup Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent1:#ff6b6b; --accent2:#7c5cff; --muted:rgba(255,255,255,0.65);
+      --glass:rgba(255,255,255,0.03); --radius:16px; --max-width:1100px; --mono:'Inter',system-ui;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:var(--mono);background:linear-gradient(180deg,#071022 0%,#041021 60%);color:#e8eef8;line-height:1.4;}
+    .container{max-width:var(--max-width);margin:0 auto;padding:32px;}
+    header{position:sticky;top:14px;z-index:40;}
+    .nav{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:12px;border-radius:14px;background:rgba(255,255,255,0.02);backdrop-filter:blur(6px);}
+    .brand{display:flex;gap:12px;align-items:center;}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;}
+    .brand h1{margin:0;font-size:18px;}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;}
+    .cta{padding:8px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));font-weight:700;color:white;}
+    .hero{display:grid;grid-template-columns:1fr 420px;align-items:center;gap:28px;padding:46px 0;}
+    .hero-left{max-width:640px;}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:600;margin-bottom:18px;}
+    h2{font-size:38px;margin:0 0 12px;}
+    p.lead{margin:0 0 18px;color:var(--muted);}
+    .actions{display:flex;gap:12px;margin-top:14px;}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:white;}
+    .mockup{position:relative;background:rgba(255,255,255,0.02);border-radius:20px;padding:20px;height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 20px 60px rgba(2,6,23,0.6);overflow:hidden;}
+    .pulse{position:absolute;left:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at center,rgba(124,92,255,0.18),transparent 40%);filter:blur(20px);animation:float 6s ease-in-out infinite;}
+    .mock-screen{width:260px;height:420px;border-radius:18px;background:linear-gradient(180deg,#061020,#0b1524);display:flex;flex-direction:column;}
+    .mock-header{display:flex;align-items:center;gap:8px;padding:12px;}
+    .dot{width:8px;height:8px;border-radius:999px;background:#ff6b6b;}
+    .workout-card{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;}
+    .workout-card h4{margin:0;}
+    .progress{height:10px;background:var(--glass);border-radius:999px;overflow:hidden;}
+    .progress>i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:999px;animation:progress 3s ease-in-out infinite alternate;}
+    @keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-12px);}100%{transform:translateY(0);}}
+    @keyframes progress{0%{width:32%;}100%{width:78%;}}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0;}
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.5);}
+    .card h3{margin:6px 0 0;}
+    .muted{color:var(--muted);font-size:14px;}
+    .about{display:flex;gap:20px;align-items:center;margin:28px 0;}
+    .stats{display:flex;gap:18px;}
+    .stat{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;text-align:center;}
+    .stat strong{display:block;font-size:20px;}
+    .testimonials{margin:26px 0;padding:22px;border-radius:14px;background:rgba(255,255,255,0.01);}
+    .carousel{overflow:hidden;}
+    .slides{display:flex;transition:transform 600ms cubic-bezier(.22,.9,.18,1);}
+    .slide{min-width:100%;padding:12px;}
+    .controls{display:flex;gap:8px;justify-content:center;margin-top:8px;}
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity 600ms ease,transform 600ms ease;}
+    .reveal.visible{opacity:1;transform:none;}
+    /* POPUP STYLES */
+    .popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);padding:40px 50px;border-radius:20px;text-align:center;border:1px solid rgba(255,255,255,0.1);box-shadow:0 0 25px rgba(124,92,255,0.5);display:none;animation:fadeIn 0.3s ease-out;z-index:50;}
+    @keyframes fadeIn{from{opacity:0;transform:translate(-50%,-45%);}to{opacity:1;transform:translate(-50%,-50%);}}
+    .popup h2{background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .close-btn{margin-top:20px;background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;padding:12px 25px;color:white;border-radius:30px;cursor:pointer;}
+    @media(max-width:980px){.hero{grid-template-columns:1fr;}.features{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:640px){.features{grid-template-columns:1fr;}h2{font-size:28px;}}
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <h1>PulseFit</h1>
+          <div style="font-size:12px;color:var(--muted)">Gym startup • UI + Motion</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="plans.html">Plans</a><span style="margin:0 12px;color:var(--muted)">•</span>
+        <a href="trainers.html">Trainers</a><span style="margin:0 12px;color:var(--muted)">•</span>
+        <a href="service.html">Service</a><span style="margin:0 12px;color:var(--muted)">•</span>
+        <a href="aboutus.html">About Us</a><span style="margin:0 12px;color:var(--muted)">•</span>
+        <a href="Features.html" class="cta" style="background:transparent;border:1px solid rgba(255,255,255,0.08);color:white;">Features</a>
+        <a href="#" class="cta" onclick="openPopup('demo')">Get Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <span class="eyebrow">New — Launch Package</span>
+        <h2 class="reveal">Make fitness effortless. On-demand workouts, personal coaching, results.</h2>
+        <p class="lead reveal">PulseFit helps early-stage gyms and trainers present their programs with beautiful motion-led UI that converts visitors into members.</p>
+        <div class="actions reveal">
+          <button class="btn btn-primary" onclick="openPopup('demo')">View Live Demo</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+        </div>
+        <div class="features reveal" id="features">
+          <div class="card"><div style="font-size:12px;color:var(--muted)">Smart Scheduling</div><h3>Auto-schedule classes</h3><div class="muted">Let members book in one tap; sync with calendar.</div></div>
+          <div class="card"><div style="font-size:12px;color:var(--muted)">Performance</div><h3>Real-time tracking</h3><div class="muted">Track progress, reps, and goals — beautifully visualized.</div></div>
+          <div class="card"><div style="font-size:12px;color:var(--muted)">Growth</div><h3>Member funnels</h3><div class="muted">Built-in funnels and analytics to grow your studio fast.</div></div>
+        </div>
+      </div>
+      <div class="mockup reveal">
+        <div class="pulse"></div>
+        <div class="mock-screen">
+          <div class="mock-header">
+            <div class="dot"></div>
+            <div style="flex:1;color:var(--muted);font-weight:700">Today's training</div>
+          </div>
+          <div class="workout-card">
+            <h4>Full Body HIIT</h4>
+            <div class="muted">25 min • Beginner • No equipment</div>
+            <div class="progress"><i></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+              <div>Calories: 324</div>
+              <div>Coach: Arjun</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT/TRAINERS -->
+    <section class="about reveal" id="trainers">
+      <div style="flex:1">
+        <h3>Why PulseFit</h3>
+        <p class="muted">We combine beautiful UI, motion, and growth features that help boutique gyms scale without heavy engineering.</p>
+        <div class="stats" style="margin-top:12px">
+          <div class="stat"><strong>+48%</strong><div class="muted">Increase in conversions</div></div>
+          <div class="stat"><strong>30k</strong><div class="muted">Monthly active users</div></div>
+          <div class="stat"><strong>4.9</strong><div class="muted">Average app rating</div></div>
+        </div>
+      </div>
+      <div style="width:320px">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;font-weight:800">AR</div>
+            <div>
+              <div style="font-weight:700">Arjun Rao</div>
+              <div class="muted" style="font-size:13px">Head Coach • HIIT specialist</div>
+            </div>
+          </div>
+          <div class="muted">"We launched with PulseFit and doubled retention in under 90 days."</div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button class="btn btn-ghost" onclick="openPopup('demo')">See Plan</button>
+            <button class="btn btn-primary" onclick="openPopup('schedule')">Book Call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials reveal">
+      <h3>What customers say</h3>
+      <div class="carousel" id="carousel">
+        <div class="slides">
+          <div class="slide card"><p>"PulseFit made our onboarding 10x faster. Members love the clean UI and easy booking."</p><div style="margin-top:10px;font-weight:700">— Maya, Studio Owner</div></div>
+          <div class="slide card"><p>"The workout visuals and micro-animations motivate users to complete sessions."</p><div style="margin-top:10px;font-weight:700">— Samir, Fitness Coach</div></div>
+          <div class="slide card"><p>"Excellent support and analytics helped us tweak pricing to profitable levels."</p><div style="margin-top:10px;font-weight:700">— Priya, Operations Lead</div></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-ghost" id="prev">Prev</button>
+        <button class="btn btn-ghost" id="next">Next</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:24px" class="reveal">
+      <h3>Contact — Get the demo</h3>
+      <form onsubmit="event.preventDefault();openPopup('demo');" style="display:flex;flex-direction:column;gap:12px;max-width:420px;margin-top:12px">
+        <input placeholder="Name" required style="padding:12px;border-radius:10px;border:0;background:var(--card);color:inherit">
+        <input placeholder="Email" type="email" required style="padding:12px;border-radius:10px;border:0;background:var(--card);color:inherit">
+        <textarea placeholder="Message (optional)" rows="4" style="padding:12px;border-radius:10px;border:0;background:var(--card);color:inherit"></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary">Request Demo</button>
+          <button type="button" class="btn btn-ghost" onclick="openPopup('schedule')">Schedule Call</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <h2 id="popup-title"></h2>
+  <p id="popup-msg"></p>
+  <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add('visible');})},{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // Carousel
+  (function(){
+    const slides=document.querySelector('.slides');
+    const total=document.querySelectorAll('.slide').length;
+    let idx=0;
+    const prev=document.getElementById('prev');
+    const next=document.getElementById('next');
+    function show(i){idx=(i+total)%total; slides.style.transform=`translateX(${-idx*100}%)`;}
+    prev.addEventListener('click',()=>show(idx-1));
+    next.addEventListener('click',()=>show(idx+1));
+    let auto=setInterval(()=>show(idx+1),4500);
+    [prev,next].forEach(b=>b.addEventListener('click',()=>{clearInterval(auto); auto=setInterval(()=>show(idx+1),4500);}));
+  })();
+
+  // Popup functions
+  function openPopup(type){
+    const title=document.getElementById('popup-title');
+    const msg=document.getElementById('popup-msg');
+    if(type==='demo'){
+      title.textContent='Thank You for Requesting a Demo!';
+      msg.textContent='We received your demo request. Our team will contact you shortly.';
+    } else if(type==='schedule'){
+      title.textContent='Thank You for Scheduling a Call!';
+      msg.textContent='Our team will reach out to confirm your session.';
+    }
+    document.getElementById('popup').style.display='block';
+  }
+  function closePopup(){
+    document.getElementById('popup').style.display='none';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseFit — Neha Sharma</title>
+
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: #141a2a;
+      --accent: #7b3ff3;
+      --accent2: #e94ef4;
+      --text-light: #e4e6eb;
+      --muted: #8b92a1;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      font-family: "Poppins", sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 6%;
+      background: rgba(20, 26, 42, 0.6);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent2);
+    }
+
+    .get-demo {
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: white;
+      transition: 0.3s;
+    }
+
+    .get-demo:hover {
+      transform: translateY(-3px);
+    }
+
+    .trainer-container {
+      width: 85%;
+      margin: 80px auto;
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .trainer-container img {
+      width: 380px;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(123, 63, 243, 0.4);
+    }
+
+    .trainer-info h1 {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .role {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .trainer-info p {
+      line-height: 1.7;
+      color: var(--text-light);
+      max-width: 600px;
+    }
+
+    .section-title {
+      margin-top: 40px;
+      font-size: 1.2rem;
+      color: var(--accent2);
+      margin-bottom: 10px;
+    }
+
+    .skills, .certs {
+      list-style: none;
+      padding-left: 0;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .book-btn {
+      margin-top: 30px;
+      padding: 14px 32px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .book-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 18px var(--accent2);
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg-card);
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 25px rgba(123, 63, 243, 0.5);
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -45%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .popup h2 {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      padding: 12px 25px;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Pulse<span>Fit</span></div>
+  <nav>
+    <ul>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="Features.html">Features</a></li>
+      <li><a href="service.html">Service</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><button class="get-demo">Get Demo</button></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="trainer-container">
+  <img src="neha.jpg">
+
+  <div class="trainer-info">
+    <h1>Neha Sharma</h1>
+    <p class="role">Certified Yoga & Mobility Expert</p>
+
+    <p>
+      Neha is a certified yoga instructor specializing in flexibility, breathwork,
+      joint mobility, and full-body balance. With 6+ years of teaching experience,
+      she has helped hundreds achieve improved posture, pain-free movement, and
+      stronger mind-body connection.
+    </p>
+
+    <h3 class="section-title">Expertise</h3>
+    <ul class="skills">
+      <li>• Yoga & Asanas</li>
+      <li>• Mobility Training</li>
+      <li>• Stress Relief & Breathwork</li>
+      <li>• Flexibility Coaching</li>
+    </ul>
+
+    <h3 class="section-title">Certifications</h3>
+    <ul class="certs">
+      <li>• RYT 500 Yoga Alliance Certified</li>
+      <li>• Mobility & Flexibility Specialist</li>
+      <li>• Meditation & Breathwork Certification</li>
+    </ul>
+
+    <button class="book-btn" onclick="openPopup()">Book Session</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <h2>Thank You for Choosing Us!</h2>
+  <p>Your session booking was successful.</p>
+  <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+  function openPopup() {
+    document.getElementById("popup").style.display = "block";
+  }
+
+  function closePopup() {
+    document.getElementById("popup").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
